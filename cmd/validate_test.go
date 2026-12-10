@@ -29,12 +29,29 @@ var _ = Describe("Validate command", func() {
 				"upstreams:",
 				"  groups:",
 				"    default:",
-				"      - 1.1.1.1")
+				"      - 127.0.0.1")
 
 			c := NewRootCommand()
 			c.SetArgs([]string{"validate", "--config", cfgFile.Path})
 
 			Expect(c.Execute()).Should(Succeed())
+		})
+	})
+
+	When("Validate is called with a denylisted upstream under the default strict mode", func() {
+		It("should terminate with an egress denylist error", func() {
+			cfgFile := tmpDir.CreateStringFile("config.yaml",
+				"upstreams:",
+				"  groups:",
+				"    default:",
+				"      - 1.1.1.1")
+
+			c := NewRootCommand()
+			c.SetArgs([]string{"validate", "--config", cfgFile.Path})
+
+			err := c.Execute()
+			Expect(err).Should(HaveOccurred())
+			Expect(err.Error()).Should(ContainSubstring("egressDenylist"))
 		})
 	})
 
@@ -47,7 +64,7 @@ var _ = Describe("Validate command", func() {
 				"upstreams:",
 				"  groups:",
 				"    default:",
-				"      - 1.1.1.1",
+				"      - 127.0.0.1",
 				"caching:",
 				"  minTime: 5",
 				"log:",

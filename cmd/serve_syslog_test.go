@@ -80,7 +80,7 @@ var _ = Describe("Serve command logging to syslog", func() {
 			"upstreams:",
 			"  groups:",
 			"    default:",
-			"      - 1.1.1.1",
+			"      - 127.0.0.1",
 			"caching:",
 			"  minTime: 5",
 		)
@@ -100,7 +100,7 @@ var _ = Describe("Serve command logging to syslog", func() {
 			"upstreams:",
 			"  groups:",
 			"    default:",
-			"      - 1.1.1.1",
+			"      - 127.0.0.1",
 			"caching:",
 			"  minTime: 5",
 		)
@@ -143,7 +143,7 @@ var _ = Describe("Serve command logging to syslog", func() {
 			"    strategy: fast",
 			"  groups:",
 			"    default:",
-			"      - 1.1.1.1",
+			"      - 127.0.0.1",
 			"caching:",
 			"  minTime: 5",
 			"ports:",

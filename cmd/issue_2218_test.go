@@ -43,7 +43,7 @@ var _ = Describe("Healthcheck derives the port from the config (#2218)", func() 
 			Expect(srv.ListenAndServe()).Should(Succeed())
 		}()
 
-		writeConfig("ports:\n  dns: " + port + "\nupstreams:\n  groups:\n    default:\n      - 1.1.1.1\n")
+		writeConfig("ports:\n  dns: " + port + "\nupstreams:\n  groups:\n    default:\n      - 127.0.0.1\n")
 
 		Eventually(func() error {
 			c := NewHealthcheckCommand()
@@ -65,7 +65,7 @@ var _ = Describe("Healthcheck derives the port from the config (#2218)", func() 
 		}()
 
 		// Config points somewhere nothing is listening; the flag must take precedence.
-		writeConfig("ports:\n  dns: 65113\nupstreams:\n  groups:\n    default:\n      - 1.1.1.1\n")
+		writeConfig("ports:\n  dns: 65113\nupstreams:\n  groups:\n    default:\n      - 127.0.0.1\n")
 
 		Eventually(func() error {
 			c := NewHealthcheckCommand()
@@ -113,7 +113,7 @@ var _ = Describe("Healthcheck derives the port from the config (#2218)", func() 
 			Expect(srv.ListenAndServe()).Should(Succeed())
 		}()
 
-		writeConfig("rateLimit:\n  enable: true\nupstreams:\n  groups:\n    default:\n      - 1.1.1.1\n")
+		writeConfig("rateLimit:\n  enable: true\nupstreams:\n  groups:\n    default:\n      - 127.0.0.1\n")
 
 		Eventually(func() error {
 			c := NewHealthcheckCommand()

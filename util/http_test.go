@@ -2,6 +2,7 @@ package util
 
 import (
 	"context"
+	"errors"
 	"net"
 	"net/http"
 	"net/url"
@@ -58,10 +59,28 @@ var _ = Describe("HTTP Util", func() {
 				ProxyConnectHeader:     http.Header{"X-Test": []string{"1"}},
 			}
 
+			// DialContext is not copied: it is the egress-guarded dialer, checked below
 			Expect(cmp.Diff(
 				DefaultHTTPTransport(), baseTransport,
 				cmpopts.IgnoreUnexported(http.Transport{}),
+				cmpopts.IgnoreFields(http.Transport{}, "DialContext"),
 			)).Should(BeEmpty())
+		})
+
+		It("uses the egress-guarded dialer", func() {
+			DeferCleanup(SetEgressCheck, nil)
+
+			SetEgressCheck(func(net.IP) error { return errors.New("denied by test") })
+
+			t := DefaultHTTPTransport()
+			Expect(t.DialContext).ShouldNot(BeNil())
+
+			conn, err := t.DialContext(context.Background(), "tcp", "127.0.0.1:9")
+			if conn != nil {
+				conn.Close()
+			}
+
+			Expect(err).Should(MatchError(ContainSubstring("denied by test")))
 		})
 	})
 

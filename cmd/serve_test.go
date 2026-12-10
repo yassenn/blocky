@@ -35,7 +35,7 @@ var _ = Describe("Serve command", func() {
 					"upstreams:",
 					"  groups:",
 					"    default:",
-					"      - 1.1.1.1",
+					"      - 127.0.0.1",
 					"ports:",
 					"  dns: "+port)
 
@@ -80,7 +80,7 @@ var _ = Describe("Serve command", func() {
 					"upstreams:",
 					"  groups:",
 					"    default:",
-					"      - 1.1.1.1",
+					"      - 127.0.0.1",
 					"ports:",
 					"  dns: "+port)
 
