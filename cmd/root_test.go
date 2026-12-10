@@ -58,7 +58,7 @@ var _ = Describe("root command", func() {
 				"blocking:",
 				"  denylists:",
 				"    ads:",
-				"      - https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt",
+				"      - https://lists.example.org/simple_ad.txt",
 				"  clientGroupsBlock:",
 				"    default:",
 				"      - ads",
