@@ -15,6 +15,7 @@ import (
 
 	"github.com/0xERR0R/blocky/config"
 	"github.com/0xERR0R/blocky/log"
+	"github.com/0xERR0R/blocky/util"
 
 	"github.com/miekg/dns"
 	"github.com/quic-go/quic-go"
@@ -210,6 +211,13 @@ func (r *quicUpstreamClient) getConnection(ctx context.Context, addr string) (*q
 	conn, err := quic.DialAddrEarly(ctx, addr, r.tlsConfig, r.quicConfig)
 	if err != nil {
 		return nil, fmt.Errorf("QUIC dial failed: %w", err)
+	}
+
+	// quic-go dials by itself, so the resolved remote address is checked after the fact
+	if err := util.CheckEgress(conn.RemoteAddr().String()); err != nil {
+		_ = conn.CloseWithError(0, "egress denied")
+
+		return nil, fmt.Errorf("QUIC dial refused: %w", err)
 	}
 
 	r.conn = conn

@@ -1236,6 +1236,23 @@ You can select one of following query log types:
 - `sqlite`: log each query in a local SQLite database file (no external DB needed)
 - `csv`: log into CSV file (one per day)
 - `csv-client`: log into CSV file (one per day and per client)
+
+    Files are named `YYYY-MM-DD_<client>.log` (`ALL` for `csv`). Fields are **tab**-separated
+    (`csv.Reader{Comma: '\t'}` in Go) and written in this fixed column order, without header:
+
+    | # | Column         | Example               |
+    |---|----------------|-----------------------|
+    | 1 | time           | 2026-01-02 15:04:05   |
+    | 2 | clientIP       | 192.168.1.10          |
+    | 3 | clientName     | laptop (`;`-joined)   |
+    | 4 | duration (ms)  | 12                    |
+    | 5 | responseReason | RESOLVED (1.2.3.4)    |
+    | 6 | question       | example.com.          |
+    | 7 | responseAnswer | A (93.184.216.34)     |
+    | 8 | responseCode   | NOERROR               |
+    | 9 | responseType   | RESOLVED              |
+    | 10| questionType   | A                     |
+    | 11| blockyInstance | blocky                |
 - `console`: log into console output
 - `dnstap`: export client DNS query/response events via [dnstap](https://dnstap.info/) (Frame Streams over Unix socket or TCP)
 - `none`: do not log any queries

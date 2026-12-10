@@ -68,7 +68,7 @@ func NewBootstrap(ctx context.Context, cfg *config.Config) (b *Bootstrap, err er
 		typed:        withType("bootstrap"),
 
 		systemResolver: net.DefaultResolver,
-		dialer:         new(net.Dialer),
+		dialer:         util.EgressDialer(),
 	}
 
 	ctx, logger := b.log(ctx)

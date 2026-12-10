@@ -219,6 +219,7 @@ func createUpstreamClient(cfg upstreamConfig) upstreamClient {
 		tcpClient := &dns.Client{
 			TLSConfig: &tlsConfig,
 			Net:       cfg.Net.String(),
+				Dialer:    util.EgressDialer(),
 		}
 
 		return &dnsUpstreamClient{
@@ -233,9 +234,11 @@ func createUpstreamClient(cfg upstreamConfig) upstreamClient {
 		return &dnsUpstreamClient{
 			tcpClient: &dns.Client{
 				Net: transportTCP,
+					Dialer: util.EgressDialer(),
 			},
 			udpClient: &dns.Client{
 				Net: transportUDP,
+					Dialer: util.EgressDialer(),
 			},
 		}
 

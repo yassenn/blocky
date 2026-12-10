@@ -26,7 +26,7 @@ func init() {
 // DefaultHTTPTransport returns a new Transport with the same defaults as net/http.
 func DefaultHTTPTransport() *http.Transport {
 	return &http.Transport{
-		DialContext:            baseTransport.DialContext,
+		DialContext:            EgressDialer().DialContext,
 		DialTLSContext:         baseTransport.DialTLSContext,
 		DisableCompression:     baseTransport.DisableCompression,
 		DisableKeepAlives:      baseTransport.DisableKeepAlives,

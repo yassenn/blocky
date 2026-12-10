@@ -1521,6 +1521,25 @@
       "type": "object",
       "description": "Extended DNS Errors (RFC 8914) configuration."
     },
+    "privacy": {
+      "properties": {
+        "strict": {
+          "type": "boolean",
+          "description": "If true, the egress denylist is enforced, only encrypted or local upstreams are accepted, ECS is never sent upstream, listeners default to localhost and the query log is limited to local sinks.",
+          "default": true
+        },
+        "egressDenylist": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "description": "Hostnames/domain suffixes, IPs and CIDRs blocky never connects to in strict mode. The built-in big-tech and tracking defaults always apply, entries here extend them."
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Privacy hardening: strict mode and egress denylist."
+    },
     "ecs": {
       "properties": {
         "useAsClient": {

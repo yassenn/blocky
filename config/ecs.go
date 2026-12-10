@@ -52,11 +52,13 @@ type ECS struct {
 	IPv4Mask ECSv4Mask `default:"0" yaml:"ipv4Mask"`
 	// Subnet mask for IPv6 EDNS Client Subnet; adds ECS option when greater than zero (max 128).
 	IPv6Mask ECSv6Mask `default:"0" yaml:"ipv6Mask"`
+	// Set by privacy.strict: always remove any ECS option before sending upstream.
+	StripClientSubnet bool `yaml:"-"`
 }
 
 // IsEnabled returns true if the ECS resolver is enabled
 func (c *ECS) IsEnabled() bool {
-	return c.UseAsClient || c.Forward || c.IPv4Mask > 0 || c.IPv6Mask > 0
+	return c.UseAsClient || c.Forward || c.IPv4Mask > 0 || c.IPv6Mask > 0 || c.StripClientSubnet
 }
 
 // LogConfig logs the configuration

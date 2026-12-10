@@ -508,6 +508,18 @@ specialUseDomains:
   rfc6762-appendixG: true
   enable: true
 
+# optional: privacy hardening (default: strict is true in this fork)
+privacy:
+  # enforce the egress denylist, encrypted-only upstreams (DoT/DoH/DoQ, plain DNS only to loopback/private
+  # addresses), no ECS upstream, localhost-only HTTP listeners, no pprof/prefetching/user agent,
+  # and local-only query log sinks (csv, csv-client, sqlite, console)
+  strict: true
+  # additional hostnames/domain suffixes, IPs and CIDRs to never connect to.
+  # Built-in defaults (Google, Cloudflare, Microsoft/GitHub, Amazon, Meta, Apple, Akamai) always apply.
+  egressDenylist:
+    - tracker.example
+    - 203.0.113.0/24
+
 # optional: configure extended client subnet (ECS) support
 ecs:
   # optional: if the request ecs option with a max sice mask the address will be used as client ip

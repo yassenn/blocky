@@ -312,6 +312,8 @@ type Config struct {
 	EDE EDE `yaml:"ede"`
 	// EDNS Client Subnet options.
 	ECS ECS `yaml:"ecs"`
+	// Privacy hardening: strict mode and egress denylist.
+	Privacy Privacy `yaml:"privacy"`
 	// Special Use Domain Names (SUDN) blocking configuration.
 	SUDN SUDN `yaml:"specialUseDomains"`
 	// DNS64 synthesis configuration for IPv6-only clients (RFC 6147).
@@ -713,6 +715,7 @@ func loadConfig(logger *logrus.Entry, path string, mandatory bool) (rCfg *Config
 	defer func() {
 		if rerr == nil {
 			util.LogPrivacy.Store(rCfg.Log.Privacy)
+			util.SetEgressCheck(rCfg.Privacy.egressCheck())
 		}
 	}()
 
@@ -1007,6 +1010,10 @@ func (cfg *Config) migrate(logger *logrus.Entry) bool {
 }
 
 func (cfg *Config) validate(logger *logrus.Entry) error {
+	if err := cfg.validatePrivacy(logger); err != nil {
+		return err
+	}
+
 	cfg.MinTLSServeVer.validate(logger)
 	cfg.Upstreams.validate(logger)
 
